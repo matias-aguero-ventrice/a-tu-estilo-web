@@ -91,7 +91,7 @@
       video2.style.opacity = String(smooth(0.30, 0.40, ps));
       video3.style.opacity = String(smooth(0.63, 0.73, ps));
       var tOut = smooth(0.09, 0.2, ps), sIn = smooth(0.14, 0.26, ps);
-      elZoom.style.transform = 'scale(' + (1.14 - 0.14 * smooth(0, 0.4, ps)).toFixed(4) + ')';
+      elZoom.style.transform = 'scale(' + (1.06 - 0.06 * smooth(0, 0.4, ps)).toFixed(4) + ')';
       elTitle.style.opacity = String(1 - tOut); elTitle.style.transform = 'translateY(' + (-tOut * 48).toFixed(1) + 'px)'; elTitle.style.pointerEvents = tOut > 0.5 ? 'none' : 'auto';
       elSteps.style.opacity = String(sIn); elSteps.style.transform = 'translateY(' + ((1 - sIn) * 36).toFixed(1) + 'px)'; elSteps.style.pointerEvents = sIn > 0.5 ? 'auto' : 'none';
       elBar.style.transform = 'scaleX(' + ps.toFixed(4) + ')';
