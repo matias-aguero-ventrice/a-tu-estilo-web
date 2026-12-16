@@ -14,3 +14,8 @@ Sitio estático (HTML + JS), publicado en Vercel.
 3. Completar el JSON-LD con los datos reales: `telephone`, `address` (PostalAddress), `geo`, `openingHoursSpecification`, `sameAs` (Instagram), `priceRange`.
 4. Dar de alta el dominio en Google Search Console y enviar el sitemap; crear la ficha de Google Business Profile (es lo que más pesa para búsquedas locales).
 5. Reemplazar los precios y servicios de ejemplo (`app.js` y el bloque de servicios de `index.html`).
+
+## Hosting: Cloudflare Pages
+- Framework preset: None. Build command: (vacío). Output directory: `/`
+- Las cabeceras de caché están en `_headers` (Cloudflare no lee `vercel.json`).
+- Al tener dominio propio, actualizar canonical/og/JSON-LD/sitemap/robots con la URL nueva.
