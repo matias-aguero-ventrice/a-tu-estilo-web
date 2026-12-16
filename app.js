@@ -90,7 +90,7 @@
     var clamp = function (x, lo, hi) { return Math.max(lo, Math.min(hi, x)); };
     var seek = function (v, local) {
       var d = v.duration; if (!d || !isFinite(d)) return;
-      v._tgt = clamp(local, 0, 1) * (d - 0.05);
+      v._tgt = Math.round(clamp(local, 0, 1) * (d - 0.05) * 60) / 60;
       if (v.seeking) return;
       if (Math.abs(v.currentTime - v._tgt) > 0.01) v.currentTime = v._tgt;
     };
@@ -100,13 +100,14 @@
     var elZoom = $('[data-hero-zoom]'), elTitle = $('[data-hero-title]'), elSteps = $('[data-hero-steps]'), elBar = $('[data-hero-bar]'), elHint = $('[data-hero-hint]');
     var stepEls = $$('[data-step]'), lblEl = $('[data-scene-label]'), numEl = $('[data-scene-num]');
     var names = ['Poste', 'Tijeras', 'Navaja'];
-    var ps = 0, lastStep = -1;
+    var ps = 0, lastStep = -1, lastT = performance.now();
     function frame() {
+      var now = performance.now(), dt = Math.min(0.1, (now - lastT) / 1000); lastT = now;
       var r = section.getBoundingClientRect();
       var total = Math.max(1, r.height - stage.getBoundingClientRect().height);
       var top = parseFloat(getComputedStyle(stage).top) || 0;
       var p = clamp(-(r.top - top) / total, 0, 1);
-      ps += (p - ps) * 0.12;
+      ps += (p - ps) * (1 - Math.exp(-dt / 0.09));
       seek(video, ps / 0.36); seek(video2, (ps - 0.31) / 0.38); seek(video3, (ps - 0.64) / 0.36);
       video2.style.opacity = String(smooth(0.30, 0.40, ps));
       video3.style.opacity = String(smooth(0.63, 0.73, ps));
@@ -255,5 +256,54 @@ function mountPoste(host, section) {
     }
     window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(check); } }, { passive: true });
     setTimeout(function () { current = 'inicio'; if (!muted && window.innerWidth > 820) show('inicio', true); }, 2200);
+  })();
+
+  /* ---------- precarga de videos: se bajan enteros para que el scrub no dependa de la red ---------- */
+  $$('video[data-src]').forEach(function (v) {
+    var url = v.getAttribute('data-src');
+    var useBlob = window.fetch && window.URL && URL.createObjectURL;
+    if (!useBlob) { v.src = url; return; }
+    fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); })
+      .then(function (b) { v.src = URL.createObjectURL(b); v.load(); })
+      .catch(function () { v.src = url; });
+  });
+
+  /* ---------- scroll suave con inercia (solo mouse/trackpad; en celular se usa el scroll nativo) ---------- */
+  (function () {
+    if (!window.matchMedia || !matchMedia('(pointer:fine)').matches) return;
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    var root = document.documentElement;
+    var target = window.scrollY, cur = window.scrollY, running = false, last = 0, own = false;
+    var max = function () { return Math.max(0, root.scrollHeight - window.innerHeight); };
+    function loop(t) {
+      var dt = Math.min(0.05, (t - last) / 1000); last = t;
+      var k = 1 - Math.exp(-dt / 0.075);
+      cur += (target - cur) * k;
+      if (Math.abs(target - cur) < 0.4) { cur = target; running = false; }
+      own = true; window.scrollTo({ top: cur, behavior: 'instant' }); own = false;
+      if (running) requestAnimationFrame(loop);
+    }
+    function start() { if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); } }
+    window.addEventListener('wheel', function (e) {
+      if (e.ctrlKey || e.defaultPrevented) return;
+      var dy = e.deltaY; if (e.deltaMode === 1) dy *= 32; else if (e.deltaMode === 2) dy *= window.innerHeight;
+      if (!dy) return;
+      e.preventDefault();
+      if (!running) { target = window.scrollY; cur = window.scrollY; }
+      target = Math.max(0, Math.min(max(), target + dy));
+      start();
+    }, { passive: false });
+    // si el scroll cambia por otra causa (teclado, anclas, barra), nos sincronizamos
+    window.addEventListener('scroll', function () { if (!own && !running) { target = cur = window.scrollY; } }, { passive: true });
+    window.addEventListener('resize', function () { target = Math.min(target, max()); });
+    root.style.scrollBehavior = 'auto';
+    // anclas internas: deslizamiento propio
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+      var id = a.getAttribute('href').slice(1); var el = id && document.getElementById(id); if (!el) return;
+      e.preventDefault();
+      var nav = 72; target = Math.max(0, Math.min(max(), el.getBoundingClientRect().top + window.scrollY - nav + 1));
+      cur = window.scrollY; start();
+    });
   })();
 })();
