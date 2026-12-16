@@ -219,4 +219,41 @@ function mountPoste(host, section) {
     window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
     window.addEventListener('resize', upd); upd();
   })();
+
+  /* ---------- Tito, la mascota que guia ---------- */
+  (function () {
+    var btn = $('#titoBtn'), bub = $('#titoBub'), txt = $('#titoTxt'), lnk = $('#titoLink'), x = $('#titoX');
+    if (!btn) return;
+    var tips = {
+      inicio: ['\u00a1Hola! Soy Tito. Te ayudo a sacar tu turno en menos de un minuto.', 'Reservar ahora', '#reservar'],
+      servicios: ['Toc\u00e1 un servicio y te lo dejo cargado en la reserva.', '', ''],
+      barberia: ['Un solo barbero, sin apuros: cada corte es a tu medida.', '', ''],
+      trabajos: ['Mir\u00e1 lo que hacemos. \u00bfTe copa alguno?', 'Quiero un turno', '#reservar'],
+      reservar: ['Complet\u00e1 los pasos y te armo el mensaje por WhatsApp.', '', ''],
+      contacto: ['\u00bfDudas? Escribinos por WhatsApp y te respondemos.', 'Sacar turno', '#reservar']
+    };
+    var ids = ['inicio', 'servicios', 'barberia', 'trabajos', 'reservar', 'contacto'];
+    var current = '', hideT = 0, muted = false;
+    function show(id, auto) {
+      var t = tips[id]; if (!t) return;
+      txt.textContent = t[0];
+      if (t[1]) { lnk.textContent = t[1]; lnk.href = t[2]; lnk.hidden = false; } else { lnk.hidden = true; }
+      bub.classList.add('on');
+      clearTimeout(hideT);
+      if (auto) hideT = setTimeout(function () { bub.classList.remove('on'); }, 7000);
+    }
+    function hide() { bub.classList.remove('on'); clearTimeout(hideT); }
+    btn.addEventListener('click', function () { if (bub.classList.contains('on')) { hide(); } else { muted = false; show(current || 'inicio', false); } });
+    x.addEventListener('click', function () { hide(); muted = true; });
+    lnk.addEventListener('click', hide);
+    var tick = false;
+    function check() {
+      tick = false;
+      var mid = (window.innerHeight || 800) * 0.5, found = '';
+      ids.forEach(function (id) { var e = document.getElementById(id); if (!e) return; var r = e.getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) found = id; });
+      if (found && found !== current) { current = found; if (!muted && ids.indexOf(found) > 0) show(found, true); }
+    }
+    window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(check); } }, { passive: true });
+    setTimeout(function () { current = 'inicio'; if (!muted && window.innerWidth > 820) show('inicio', true); }, 2200);
+  })();
 })();
