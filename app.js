@@ -22,17 +22,17 @@
   (function () { var d = new Date(); while (days.length < 6) { if (d.getDay() !== 0) days.push({ dn: dn[d.getDay()], num: d.getDate(), mon: mo[d.getMonth()] }); d.setDate(d.getDate() + 1); } })();
   var st = { svc: 0, day: 0, time: '', name: '', phone: '', done: false };
   var base = 'min-height:46px;padding:0 18px;border-radius:999px;font-size:15px;cursor:pointer;box-sizing:border-box;transition:all .15s ease;';
-  var sel = function (on) { return on ? 'border:1.5px solid #2F6BFF;background:#2F6BFF;color:#FFFFFF;font-weight:600;' : 'border:1.5px solid #CBD5E6;background:#FFFFFF;color:#0B1D3A;'; };
+  var sel = function (on) { return on ? 'border:1.5px solid #2A63F0;background:#2A63F0;color:#FFFFFF;font-weight:600;' : 'border:1.5px solid #CBD5E6;background:#FFFFFF;color:#0B1D3A;'; };
   var isTaken = function (i) { return (st.day * 3 + i * 7) % 4 === 0; };
 
   function renderServices() {
     $('#svc-rows').innerHTML = services.map(function (x, i) {
       return '<a class="row rv" href="#reservar" data-svc="' + i + '" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:30px 20px;border-bottom:1px solid #DCE3EF">' +
-        '<div class="disp" style="flex:0 0 56px;font-size:34px;font-style:italic;font-weight:600;color:#2F6BFF;line-height:1">0' + (i + 1) + '</div>' +
+        '<div class="disp" style="flex:0 0 56px;font-size:34px;font-style:italic;font-weight:600;color:#2A63F0;line-height:1">0' + (i + 1) + '</div>' +
         '<div style="flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:6px"><div class="disp" style="font-size:30px;font-weight:600;line-height:1.1">' + x.n + '</div><div style="font-size:15px;line-height:1.5;color:#51607A">' + x.desc + '</div></div>' +
         '<div style="flex:0 0 90px;font-size:14px;font-weight:500;color:#51607A">' + x.d + '</div>' +
         '<div class="disp" style="flex:0 0 120px;font-size:30px;font-weight:600;text-align:right">' + x.p + '</div>' +
-        '<div class="go" aria-hidden="true" style="flex:0 0 40px;height:40px;border-radius:50%;background:#2F6BFF;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:18px">→</div></a>';
+        '<div class="go" aria-hidden="true" style="flex:0 0 40px;height:40px;border-radius:50%;background:#2A63F0;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:18px">→</div></a>';
     }).join('');
   }
   function render() {
@@ -49,7 +49,7 @@
     var b = { svcName: svc.n, svcDur: svc.d, svcPrice: svc.p, dayLabel: dl.dn + ' ' + dl.num + ' ' + dl.mon, timeLabel: timeOk ? st.time : 'Elegí un horario', phone: st.phone, firstName: st.name.trim().split(' ')[0] || '' };
     $$('[data-b]').forEach(function (el) { el.textContent = b[el.getAttribute('data-b')]; });
     var btn = $('#confirmBtn'); btn.disabled = !can;
-    btn.style.cssText = 'min-height:54px;border-radius:999px;border:0;font-size:16px;font-weight:600;' + (can ? 'background:#2F6BFF;color:#FFFFFF;cursor:pointer;' : 'background:transparent;border:1.5px solid rgba(255,255,255,0.35);color:rgba(255,255,255,0.6);cursor:not-allowed;');
+    btn.style.cssText = 'min-height:54px;border-radius:999px;border:0;font-size:16px;font-weight:600;' + (can ? 'background:#2A63F0;color:#FFFFFF;cursor:pointer;' : 'background:transparent;border:1.5px solid rgba(255,255,255,0.35);color:rgba(255,255,255,0.6);cursor:not-allowed;');
     $('#book-form').style.display = st.done ? 'none' : '';
     $('#book-done').style.display = st.done ? '' : 'none';
   }
