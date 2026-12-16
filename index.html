@@ -60,6 +60,9 @@ input{font-family:inherit}
 .pulse{animation:pulse 2.2s ease-out infinite}
 .marq{animation:marq 32s linear infinite}
 @supports (animation-timeline:view()){.rv{animation:fadeUp both;animation-timeline:view();animation-range:entry 0% cover 26%}}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid #2F6BFF;outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:#FFFFFF;color:#0B1D3A;padding:12px 18px;border-radius:10px;font-weight:600;box-shadow:0 8px 24px rgba(11,29,58,0.3);transition:top .2s ease}
+.skip:focus{top:12px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 summary{cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
@@ -171,6 +174,7 @@ details[open] .plus{transform:rotate(45deg)}
 <div style="font-family:'Inter',system-ui,sans-serif;color:#0B1D3A;background:#FFFFFF">
 
   <!-- NAV -->
+  <a class="skip" href="#servicios">Saltar al contenido</a>
   <header style="position:sticky;top:0;z-index:50;background:#0B1D3A;border-bottom:1px solid rgba(255,255,255,0.08)">
     <div class="navin" style="max-width:1200px;margin:0 auto;padding:0 32px;height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px">
       <a href="#inicio" class="disp lg" style="color:#FFFFFF;font-size:28px;font-weight:700;line-height:1">A tu <span style="color:#2F6BFF">estilo</span></a>
@@ -327,11 +331,11 @@ details[open] .plus{transform:rotate(45deg)}
       <a href="#" style="font-size:15px;font-weight:600;color:#0B1D3A;border-bottom:2px solid #2F6BFF;padding-bottom:4px">Ver Instagram →</a>
     </div>
     <div class="bento" style="display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:240px;gap:16px">
-      <div class="tile" data-picture-slot="" style="grid-column:span 2;grid-row:span 2;border-radius:20px;background:#0B1D3A;color:rgba(255,255,255,0.6);font-size:14px;display:flex;align-items:center;justify-content:center">Foto destacada</div>
-      <div class="tile" data-picture-slot="" style="border-radius:20px;background:#2E2A28;color:rgba(255,255,255,0.6);font-size:14px;display:flex;align-items:center;justify-content:center">Trabajo 2</div>
-      <div class="tile" data-picture-slot="" style="border-radius:20px;background:#16253F;color:rgba(255,255,255,0.6);font-size:14px;display:flex;align-items:center;justify-content:center">Trabajo 3</div>
-      <div class="tile" data-picture-slot="" style="border-radius:20px;background:#16253F;color:rgba(255,255,255,0.6);font-size:14px;display:flex;align-items:center;justify-content:center">Trabajo 4</div>
-      <div class="tile" data-picture-slot="" style="border-radius:20px;background:#2E2A28;color:rgba(255,255,255,0.6);font-size:14px;display:flex;align-items:center;justify-content:center">Trabajo 5</div>
+      <div class="tile" data-picture-slot="" style="grid-column:span 2;grid-row:span 2;border-radius:20px;background:#F3F6FB;border:1px dashed #CBD5E6;color:#51607A;font-size:14px;display:flex;align-items:center;justify-content:center">Foto destacada</div>
+      <div class="tile" data-picture-slot="" style="border-radius:20px;background:#F3F6FB;border:1px dashed #CBD5E6;color:#51607A;font-size:14px;display:flex;align-items:center;justify-content:center">Trabajo 2</div>
+      <div class="tile" data-picture-slot="" style="border-radius:20px;background:#F3F6FB;border:1px dashed #CBD5E6;color:#51607A;font-size:14px;display:flex;align-items:center;justify-content:center">Trabajo 3</div>
+      <div class="tile" data-picture-slot="" style="border-radius:20px;background:#F3F6FB;border:1px dashed #CBD5E6;color:#51607A;font-size:14px;display:flex;align-items:center;justify-content:center">Trabajo 4</div>
+      <div class="tile" data-picture-slot="" style="border-radius:20px;background:#F3F6FB;border:1px dashed #CBD5E6;color:#51607A;font-size:14px;display:flex;align-items:center;justify-content:center">Trabajo 5</div>
     </div>
   </section>
 

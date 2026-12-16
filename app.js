@@ -261,6 +261,7 @@ function mountPoste(host, section) {
   /* ---------- precarga de videos: se bajan enteros para que el scrub no dependa de la red ---------- */
   $$('video[data-src]').forEach(function (v) {
     var url = v.getAttribute('data-src');
+    if (window.innerWidth <= 820) url = url.replace('.mp4', '-m.mp4');
     var useBlob = window.fetch && window.URL && URL.createObjectURL;
     if (!useBlob) { v.src = url; return; }
     fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); })
