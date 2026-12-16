@@ -4,6 +4,9 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
   /* ---------- reservas ---------- */
+  // Numero de WhatsApp de la barberia, con codigo de pais y sin signos. Ej: 5491112345678
+  var WA_NUMBER = '';
+
   var services = [
     { n: 'Corte fade o clásico', d: '45 min', p: '$ 14.000', desc: 'Degradé o corte a tijera, terminado con lavado y peinado.' },
     { n: 'Corte + barba', d: '1 h', p: '$ 18.000', desc: 'El combo completo: corte, perfilado y arreglo de barba.' },
@@ -59,7 +62,24 @@
   });
   $('#nombre').addEventListener('input', function (e) { st.name = e.target.value; render(); });
   $('#tel').addEventListener('input', function (e) { st.phone = e.target.value; render(); });
-  $('#confirmBtn').addEventListener('click', function () { if (!$('#confirmBtn').disabled) { st.done = true; render(); } });
+  function waUrl() {
+    var svc = services[st.svc], dl = days[st.day];
+    var msg = '¡Hola A tu estilo! Quiero reservar un turno:\n' +
+      '• Servicio: ' + svc.n + ' (' + svc.d + ')\n' +
+      '• Día: ' + dl.dn + ' ' + dl.num + ' ' + dl.mon + '\n' +
+      '• Hora: ' + st.time + '\n' +
+      '• Total: ' + svc.p + '\n' +
+      '• Nombre: ' + st.name.trim() + '\n' +
+      '• Teléfono: ' + st.phone.trim();
+    return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
+  }
+  $('#confirmBtn').addEventListener('click', function () {
+    if ($('#confirmBtn').disabled) return;
+    var url = waUrl();
+    st.done = true; render();
+    $('#waLink').href = url;
+    window.open(url, '_blank', 'noopener');
+  });
   $('#resetBtn').addEventListener('click', function () { st = { svc: 0, day: 0, time: '', name: '', phone: '', done: false }; $('#nombre').value = ''; $('#tel').value = ''; render(); });
   renderServices(); render();
 
@@ -181,4 +201,22 @@ function mountPoste(host, section) {
 
   var cv = $('canvas[aria-label="Poste de barbero en 3D"]');
   if (cv && window.PosteViewer) { try { mountPoste(cv, cv.closest('section')); } catch (e) { if (window.console) console.error('poste3d', e); } }
+
+  /* ---------- textos gigantes con parallax ---------- */
+  (function () {
+    var els = $$('[data-giant]'), ticking = false;
+    if (!els.length) return;
+    function upd() {
+      ticking = false;
+      var vh = window.innerHeight || 800;
+      els.forEach(function (el) {
+        var host = el.parentElement, r = host.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        var p = (r.top + r.height / 2 - vh / 2) / vh, dir = parseFloat(el.getAttribute('data-giant')) || 1;
+        el.style.transform = 'translate3d(' + (-p * 520 * dir - (dir < 0 ? 0 : 300)).toFixed(1) + 'px,0,0)';
+      });
+    }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
+    window.addEventListener('resize', upd); upd();
+  })();
 })();

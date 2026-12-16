@@ -103,6 +103,10 @@ details[open] .plus{transform:rotate(45deg)}
 .hs-hint{display:none!important}
 .hs-steps .h2s{font-size:36px!important}
 }
+.giant{position:absolute;left:0;top:50%;margin-top:-0.4em;white-space:nowrap;font-family:'Barlow Condensed','Oswald',sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(150px,24vw,380px);line-height:0.8;pointer-events:none;user-select:none;will-change:transform;color:transparent;-webkit-text-stroke:2px rgba(11,29,58,0.1);z-index:0}
+.giant.lt{-webkit-text-stroke:2px rgba(255,255,255,0.13)}
+.giant ~ *{position:relative;z-index:1}
+@media (max-width:820px){.giant{font-size:clamp(120px,36vw,200px);-webkit-text-stroke-width:1.5px}}
 </style>
 </head>
 <body>
@@ -193,6 +197,8 @@ details[open] .plus{transform:rotate(45deg)}
   </div>
 
   <!-- SERVICIOS -->
+  <div style="position:relative;overflow:hidden">
+  <div class="giant" data-giant="-1" aria-hidden="true">Fade · Barba · Corte</div>
   <section id="servicios" class="sec" style="max-width:1200px;margin:0 auto;padding:112px 32px 96px;display:flex;flex-direction:column;gap:48px">
     <div style="display:flex;flex-wrap:wrap;gap:20px 40px;align-items:flex-end;justify-content:space-between">
       <div style="display:flex;flex-direction:column;gap:14px">
@@ -205,9 +211,11 @@ details[open] .plus{transform:rotate(45deg)}
       <div id="svc-rows" style="display:contents"></div>
     </div>
   </section>
+  </div>
 
   <!-- POSTE 3D -->
-  <section id="barberia" style="background:linear-gradient(135deg,#0B1D3A 0%,#16253F 55%,#2E2A28 100%);color:#FFFFFF;overflow:hidden">
+  <section id="barberia" style="background:linear-gradient(135deg,#0B1D3A 0%,#16253F 55%,#2E2A28 100%);color:#FFFFFF;overflow:hidden;position:relative">
+    <div class="giant lt" data-giant="1" aria-hidden="true">A tu estilo · A tu estilo</div>
     <div class="sec2" style="max-width:1200px;margin:0 auto;padding:104px 32px 96px;display:flex;flex-direction:column;gap:48px">
       <div style="display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center">
         <div class="eyebrow" style="color:#2F6BFF">La barbería</div>
@@ -269,7 +277,8 @@ details[open] .plus{transform:rotate(45deg)}
   </section>
 
   <!-- RESERVAR -->
-  <section id="reservar" style="background:#F3F6FB">
+  <section id="reservar" style="background:#F3F6FB;position:relative;overflow:hidden">
+    <div class="giant" data-giant="-1" aria-hidden="true">Tu turno · Tu turno</div>
     <div class="sec2" style="max-width:1200px;margin:0 auto;padding:104px 32px;display:flex;flex-direction:column;gap:48px">
       <div style="display:flex;flex-direction:column;gap:14px">
         <div class="eyebrow" style="color:#2F6BFF">Reservas</div>
@@ -326,8 +335,8 @@ details[open] .plus{transform:rotate(45deg)}
               <span style="opacity:0.65">Total</span>
               <span class="disp" style="font-size:38px;font-weight:600" data-b="svcPrice"></span>
             </div>
-            <button type="button" id="confirmBtn" disabled>Confirmar turno</button>
-            <div style="font-size:13px;line-height:1.5;color:rgba(255,255,255,0.6)">Completá servicio, horario y tus datos para confirmar. Recibís el aviso por WhatsApp o email.</div>
+            <button type="button" id="confirmBtn" disabled>Reservar por WhatsApp</button>
+            <div style="font-size:13px;line-height:1.5;color:rgba(255,255,255,0.6)">Completá servicio, horario y tus datos. Se abre WhatsApp con tu turno ya armado para enviarlo a la barbería.</div>
           </aside>
         </div>
       </div>
@@ -335,8 +344,9 @@ details[open] .plus{transform:rotate(45deg)}
       <div id="book-done" style="display:none">
         <div class="doneb" style="max-width:680px;padding:52px;border-radius:24px;background:#0B1D3A;color:#FFFFFF;display:flex;flex-direction:column;gap:18px">
           <div style="width:58px;height:58px;border-radius:50%;background:#2F6BFF;color:#FFFFFF;font-size:26px;font-weight:600;display:flex;align-items:center;justify-content:center">✓</div>
-          <div class="disp" style="font-size:44px;font-weight:600;line-height:1.1">¡Listo, <span style="font-style:italic;color:#2F6BFF" data-b="firstName"></span>! Te esperamos.</div>
-          <p style="margin:0;font-size:18px;line-height:1.6;color:rgba(255,255,255,0.85)"><span data-b="svcName"></span> · <span data-b="dayLabel"></span> a las <span data-b="timeLabel"></span>. Te enviamos la confirmación a <span data-b="phone"></span>.</p>
+          <div class="disp" style="font-size:44px;font-weight:600;line-height:1.1">¡Casi listo, <span style="font-style:italic;color:#2F6BFF" data-b="firstName"></span>!</div>
+          <p style="margin:0;font-size:18px;line-height:1.6;color:rgba(255,255,255,0.85)"><span data-b="svcName"></span> · <span data-b="dayLabel"></span> a las <span data-b="timeLabel"></span>. Enviá el mensaje por WhatsApp y la barbería te confirma el horario. Si no se abrió solo, tocá el botón.</p>
+          <div><a id="waLink" class="btnp" href="#" target="_blank" rel="noopener" style="min-height:52px">Abrir WhatsApp</a></div>
           <div><button type="button" id="resetBtn" style="min-height:48px;padding:0 26px;border-radius:999px;border:2px solid #2F6BFF;background:transparent;color:#FFFFFF;font-size:15px;font-weight:600;cursor:pointer">Reservar otro turno</button></div>
         </div>
       </div>
