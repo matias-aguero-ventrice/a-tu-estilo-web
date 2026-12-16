@@ -1,0 +1,6 @@
+# Sitio en etapa de maqueta: con datos de ejemplo no conviene indexarlo.
+# Al publicar con datos reales: cambiar a "Allow: /" y quitar el meta robots noindex de index.html.
+User-agent: *
+Disallow: /
+
+Sitemap: https://a-tu-estilo-matias-projects-d0f859b4.vercel.app/sitemap.xml
