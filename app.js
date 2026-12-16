@@ -235,7 +235,10 @@ function mountPoste(host, section) {
     };
     var ids = ['inicio', 'servicios', 'barberia', 'trabajos', 'reservar', 'contacto'];
     var current = '', hideT = 0, muted = false;
+    var phone = function () { return window.innerWidth <= 820; };
+    if (phone()) btn.setAttribute('aria-label', 'Ir a reservar turno');
     function show(id, auto) {
+      if (phone()) return;
       var t = tips[id]; if (!t) return;
       txt.textContent = t[0];
       if (t[1]) { lnk.textContent = t[1]; lnk.href = t[2]; lnk.hidden = false; } else { lnk.hidden = true; }
@@ -244,7 +247,7 @@ function mountPoste(host, section) {
       if (auto) hideT = setTimeout(function () { bub.classList.remove('on'); }, 7000);
     }
     function hide() { bub.classList.remove('on'); clearTimeout(hideT); }
-    btn.addEventListener('click', function () { if (bub.classList.contains('on')) { hide(); } else { muted = false; show(current || 'inicio', false); } });
+    btn.addEventListener('click', function () { if (phone()) { var r = document.getElementById('reservar'); if (r) window.scrollTo({ top: r.getBoundingClientRect().top + window.scrollY - 60, behavior: 'smooth' }); return; } if (bub.classList.contains('on')) { hide(); } else { muted = false; show(current || 'inicio', false); } });
     x.addEventListener('click', function () { hide(); muted = true; });
     lnk.addEventListener('click', hide);
     var tick = false;
