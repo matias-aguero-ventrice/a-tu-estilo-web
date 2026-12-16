@@ -259,6 +259,18 @@ function mountPoste(host, section) {
     }
     window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(check); } }, { passive: true });
     setTimeout(function () { current = 'inicio'; if (!muted && window.innerWidth > 820) show('inicio', true); }, 2200);
+    /* celular: el boton se esconde mientras se hace scroll y en la zona de reservas, para no tapar nada */
+    (function () {
+      var box = $('#tito'); if (!box || !phone()) return;
+      var idle = 0, res = document.getElementById('reservar');
+      function inRes() { if (!res) return false; var r = res.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; }
+      function upd() { box.classList.toggle('away', inRes()); }
+      window.addEventListener('scroll', function () {
+        box.classList.add('away'); clearTimeout(idle);
+        idle = setTimeout(upd, 700);
+      }, { passive: true });
+      upd();
+    })();
   })();
 
   /* ---------- precarga de videos: se bajan enteros para que el scrub no dependa de la red ---------- */
