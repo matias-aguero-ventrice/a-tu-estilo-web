@@ -255,7 +255,7 @@ function mountPoste(host, section) {
       tick = false;
       var mid = (window.innerHeight || 800) * 0.5, found = '';
       ids.forEach(function (id) { var e = document.getElementById(id); if (!e) return; var r = e.getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) found = id; });
-      if (found && found !== current) { current = found; if (!muted && ids.indexOf(found) > 0) show(found, true); }
+      if (found && found !== current) { current = found; if (found === 'contacto') hide(); else if (!muted && ids.indexOf(found) > 0) show(found, true); }
     }
     window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(check); } }, { passive: true });
     setTimeout(function () { current = 'inicio'; if (!muted && window.innerWidth > 820) show('inicio', true); }, 2200);
