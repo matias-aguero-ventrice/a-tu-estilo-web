@@ -334,6 +334,8 @@ function mountPoste(host, section) {
   }
   tag([].slice.call(document.querySelectorAll('#trabajos .tile')));
   tag([].slice.call(document.querySelectorAll('.faq details')), 0.06);
+  tag([].slice.call(document.querySelectorAll('#contacto .fcta, #contacto .btnp')), 0.12);
+  tag([].slice.call(document.querySelectorAll('#contacto .sec2 > div:nth-child(2) > div')), 0.1);
   tag([].slice.call(document.querySelectorAll('#barberia div.disp')).filter(function (d) { return d.style.fontSize === '28px'; }).map(function (d) { return d.parentElement.parentElement; }), 0.1);
   if (native || !('IntersectionObserver' in window)) return;
   var all = [].slice.call(document.querySelectorAll('.rv'));
