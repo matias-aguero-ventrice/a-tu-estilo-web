@@ -323,3 +323,23 @@ function mountPoste(host, section) {
     });
   })();
 })();
+
+// Entrada escalonada al hacer scroll (fallback para navegadores sin scroll-driven animations, p. ej. iPhone)
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var native = window.CSS && CSS.supports && CSS.supports('animation-timeline: view()');
+  var els = [];
+  function tag(list, step) {
+    list.forEach(function (el, i) { if (!el.classList.contains('rv')) el.classList.add('rv'); el.style.setProperty('--d', ((i % 4) * (step || 0.08)) + 's'); els.push(el); });
+  }
+  tag([].slice.call(document.querySelectorAll('#trabajos .tile')));
+  tag([].slice.call(document.querySelectorAll('.faq details')), 0.06);
+  tag([].slice.call(document.querySelectorAll('#barberia div.disp')).filter(function (d) { return d.style.fontSize === '28px'; }).map(function (d) { return d.parentElement.parentElement; }), 0.1);
+  if (native || !('IntersectionObserver' in window)) return;
+  var all = [].slice.call(document.querySelectorAll('.rv'));
+  all.forEach(function (el) { el.classList.add('rvh'); });
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  all.forEach(function (el) { io.observe(el); });
+})();
